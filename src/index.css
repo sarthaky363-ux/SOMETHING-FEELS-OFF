@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0B0F1A;
+  --amber: #FFB000;
+  --panel: #111827;
+  --panel-alt: #172033;
+  --border: #2A3954;
+  --button: #182236;
+  --button-hover: #24334F;
+  --text-primary: #E6ECF5;
+  --text-secondary: #9BAAC4;
+  --text-dim: #637391;
+  --clue-outline: #74B9D8;
+  --uv-glow: #9D5CFF;
+  --uv-badge: #6E46B8;
+  --danger: #E08A8A;
+
+  /* Strictly three UI text sizes */
+  --text-large: 28px;
+  --text-body: 16px;
+  --text-small: 13px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: var(--text-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Three text sizes utility classes */
+.ui-text-large {
+  font-size: var(--text-large);
+  line-height: 1.2;
+}
+
+.ui-text-body {
+  font-size: var(--text-body);
+  line-height: 1.55;
+}
+
+.ui-text-small {
+  font-size: var(--text-small);
+  line-height: 1.45;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus visibility for keyboard navigation */
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--clue-outline);
+  outline-offset: 2px;
+}
+
+.game-btn {
+  background-color: var(--button);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  font-family: inherit;
+  font-size: var(--text-body);
+  font-weight: 600;
+  padding: 12px 24px;
+  min-height: 44px;
+  cursor: pointer;
+  transition: background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 120ms cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+}
+
+.game-btn:hover {
+  background-color: var(--button-hover);
+  border-color: var(--clue-outline);
+}
+
+.game-btn:active {
+  transform: translateY(1px);
+}
+
+.game-btn-primary {
+  background-color: var(--panel-alt);
+  border-color: var(--clue-outline);
+}
+
+.game-btn-primary:hover {
+  background-color: var(--button-hover);
+}
+
+.game-panel {
+  background-color: rgba(17, 24, 39, 0.94);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+}
+
